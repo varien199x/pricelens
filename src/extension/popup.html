@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PriceLens</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="mark" aria-hidden="true">PL</div>
+        <div>
+          <h1>PriceLens</h1>
+          <p class="tagline">Local surveillance-pricing diff</p>
+        </div>
+      </div>
+      <span class="pill" title="100% local execution, zero external servers">LOCAL ONLY</span>
+    </header>
+
+    <section class="controls">
+      <button id="scanBtn" class="btn-primary" type="button">Inspect This Page</button>
+      <div class="toggles" role="group" aria-label="Probe contexts">
+        <label class="toggle">
+          <input id="optControl" type="checkbox" checked />
+          <span>2x Clean Control</span>
+        </label>
+        <label class="toggle">
+          <input id="optDevice" type="checkbox" checked />
+          <span>Alt Device/Mobile</span>
+        </label>
+        <label class="toggle">
+          <input id="optReferrer" type="checkbox" checked />
+          <span>Shopping Referrer</span>
+        </label>
+      </div>
+    </section>
+
+    <section id="statusBox" class="status-box hidden" role="status" aria-live="polite"></section>
+
+    <main id="resultsArea" class="results hidden">
+      <div id="verdictCard" class="verdict-card">
+        <div class="verdict-top">
+          <span id="verdictTag" class="verdict-tag"></span>
+          <span id="controlBadge" class="control-badge"></span>
+        </div>
+        <h2 id="verdictHeadline"></h2>
+        <p id="verdictSummary"></p>
+      </div>
+
+      <div id="actionRow" class="action-row hidden">
+        <button id="openCheaperBtn" class="btn-win" type="button">Open Lower-Price Context</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="diff-table">
+          <thead>
+            <tr>
+              <th>Context</th>
+              <th class="num">Base</th>
+              <th class="num">Fees</th>
+              <th class="num">Total</th>
+            </tr>
+          </thead>
+          <tbody id="probeRows"></tbody>
+        </table>
+      </div>
+
+      <footer class="export-bar">
+        <button id="exportHtmlBtn" class="btn-secondary" type="button">Export Receipt (.html)</button>
+        <button id="exportJsonBtn" class="btn-secondary" type="button">Export Proof (.json)</button>
+      </footer>
+      <p id="exportNote" class="export-note"></p>
+    </main>
+
+    <section id="emptyState" class="empty-state">
+      <p>Open any flight, hotel, rental, or retail page and click <strong>Inspect This Page</strong>.</p>
+      <ul>
+        <li>Compares your live session against isolated zero-cookie, mobile/OS, and shopping-referrer tabs simultaneously.</li>
+        <li>Runs a paired clean control to separate real price steering from random A/B tests.</li>
+        <li>Never touches your passwords, never logs you out, and never phones home.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Captured screenshot">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <span id="lightboxTitle"></span>
+        <button id="lightboxClose" type="button" class="btn-ghost">Close</button>
+      </div>
+      <img id="lightboxImg" alt="Captured price context screenshot" />
+    </div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

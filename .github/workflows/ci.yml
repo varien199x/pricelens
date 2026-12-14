@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify Chrome availability
+        run: google-chrome --version
+
+      - name: Build, unit tests, and real-Chrome E2E suite
+        run: npm test
+
+      - name: Upload built MV3 extension artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pricelens-mv3-extension
+          path: dist/extension

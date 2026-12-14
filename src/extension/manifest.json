@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "PriceLens — Surveillance Pricing Diff",
+  "version": "1.0.0",
+  "description": "Compare your live price against simultaneous clean, alternate-device, and comparison-referrer contexts. 100% local, zero telemetry.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "PriceLens — Check Surveillance Pricing",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "windows",
+    "scripting",
+    "declarativeNetRequest",
+    "webNavigation",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; style-src 'self';"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "pricelens@local.open",
+      "strict_min_version": "121.0"
+    }
+  }
+}
